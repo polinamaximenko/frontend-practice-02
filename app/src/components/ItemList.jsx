@@ -34,11 +34,11 @@ export default function ItemList({
           <span className="icon-tile">
             <Icon name="search" size={26} />
           </span>
-          <h3>{total ? "Задачи не найдены" : "Начнем с первой задачи?"}</h3>
+          <h3>{total ? "Задачи не найдены" : "Пока нет задач"}</h3>
           <p>
             {total
               ? "Попробуйте другой запрос или сбросьте фильтры."
-              : "Добавьте задачу с помощью формы выше — и здесь появится ваш план обучения."}
+              : "Добавьте первую задачу в форме выше."}
           </p>
           {total > 0 && (
             <button className="button secondary" onClick={onReset}>

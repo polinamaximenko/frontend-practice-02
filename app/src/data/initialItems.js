@@ -1,8 +1,8 @@
-export const CATEGORIES = ["Python", "ML", "Data Science", "NLP"];
+export const CATEGORIES = ["Python", "ML + DL", "Data Science", "NLP"];
 export const PRIORITIES = { low: "Низкий", medium: "Средний", high: "Высокий" };
 
 // Демонстрационные учебные задачи, а не утверждение о пройденных курсах автора.
-export const initialItems = [
+const originalItems = [
   {
     id: "task-01",
     title: "Повторить списки, словари и множества",
@@ -20,14 +20,14 @@ export const initialItems = [
   {
     id: "task-03",
     title: "Сравнить линейную регрессию и случайный лес",
-    category: "ML",
+    category: "ML + DL",
     priority: "high",
     completed: false,
   },
   {
     id: "task-04",
     title: "Разобрать переобучение и кросс-валидацию",
-    category: "ML",
+    category: "ML + DL",
     priority: "high",
     completed: true,
   },
@@ -60,3 +60,37 @@ export const initialItems = [
     completed: false,
   },
 ];
+
+// Новые темы добавляются к существующей непустой коллекции один раз.
+export const addedItems = [
+  {
+    id: "task-09",
+    title: "Обучить небольшую нейросеть в PyTorch",
+    category: "ML + DL",
+    priority: "high",
+    completed: false,
+  },
+  {
+    id: "task-10",
+    title: "Разобраться с ролями и обменом сообщениями между агентами",
+    category: "ML + DL",
+    priority: "high",
+    completed: false,
+  },
+  {
+    id: "task-11",
+    title: "Собрать мультиагентную систему для разбора текста",
+    category: "NLP",
+    priority: "medium",
+    completed: false,
+  },
+  {
+    id: "task-12",
+    title: "Сравнить ответы одного агента и мультиагентной системы",
+    category: "ML + DL",
+    priority: "medium",
+    completed: false,
+  },
+];
+
+export const initialItems = [...originalItems, ...addedItems];

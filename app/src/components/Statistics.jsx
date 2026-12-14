@@ -4,7 +4,7 @@ export function Summary({ statistics }) {
       <div className="summary-card">
         <span>Всего задач</span>
         <strong>{statistics.total}</strong>
-        <small>в вашем плане</small>
+        <small>в списке</small>
       </div>
       <div className="summary-card">
         <span>Выполнено</span>
@@ -12,7 +12,7 @@ export function Summary({ statistics }) {
           {statistics.completed}
           <small> / {statistics.total}</small>
         </strong>
-        <small>шагов уже позади</small>
+        <small>отмечено выполненными</small>
       </div>
       <div className="summary-card progress-card">
         <div>
@@ -24,7 +24,7 @@ export function Summary({ statistics }) {
           max="100"
           aria-label="Процент выполненных задач"
         />
-        <small>Каждая выполненная задача имеет значение</small>
+        <small>Доля выполненных задач</small>
       </div>
     </div>
   );
@@ -35,8 +35,10 @@ export default function Statistics({ statistics }) {
     <section className="panel statistics-panel" aria-labelledby="stats-heading">
       <div className="section-heading">
         <div>
-          <h2 id="stats-heading">Обучение по направлениям</h2>
-          <p>Статистика по всей коллекции, независимо от фильтров списка.</p>
+          <h2 id="stats-heading">По направлениям</h2>
+          <p>
+            Здесь учтены все задачи. Фильтры списка на статистику не влияют.
+          </p>
         </div>
       </div>
       <div className="category-grid">

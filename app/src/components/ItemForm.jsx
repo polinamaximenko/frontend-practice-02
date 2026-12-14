@@ -11,9 +11,7 @@ export default function ItemForm({ item, onSave, onCancel }) {
   function handleSubmit(event) {
     event.preventDefault();
     if (!title.trim()) {
-      setError(
-        "Введите название задачи: оно не может состоять только из пробелов.",
-      );
+      setError("Напишите название задачи.");
       event.currentTarget.elements.title.focus();
       return;
     }
@@ -30,12 +28,12 @@ export default function ItemForm({ item, onSave, onCancel }) {
         </span>
         <div>
           <h2 id="form-heading">
-            {item ? "Редактировать задачу" : "Следующий шаг в обучении"}
+            {item ? "Редактировать задачу" : "Новая задача"}
           </h2>
           <p>
             {item
-              ? "Измените поля и сохраните результат."
-              : "Большие знания начинаются с небольших задач."}
+              ? "Измените нужные поля и нажмите «Сохранить изменения»."
+              : "Запишите тему, которую хотите разобрать."}
           </p>
         </div>
       </div>
@@ -51,7 +49,7 @@ export default function ItemForm({ item, onSave, onCancel }) {
                 setTitle(event.target.value);
                 setError("");
               }}
-              placeholder="Например, разобраться с эмбеддингами"
+              placeholder="Например, собрать систему из двух агентов"
               required
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "title-error" : undefined}
@@ -90,7 +88,7 @@ export default function ItemForm({ item, onSave, onCancel }) {
           </p>
         )}
         <div className="form-footer">
-          <p>Одна задача — один понятный результат.</p>
+          <p>Задачу можно изменить позже.</p>
           <div className="button-group">
             {item && (
               <button

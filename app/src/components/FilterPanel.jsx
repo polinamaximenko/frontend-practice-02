@@ -30,7 +30,7 @@ export default function FilterPanel({
               type="search"
               value={search}
               onChange={(event) => onSearch(event.target.value)}
-              placeholder="Что будем изучать?"
+              placeholder="Введите название или его часть"
             />
           </span>
         </label>

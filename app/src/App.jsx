@@ -99,7 +99,7 @@ export default function App() {
             <Icon name="book" size={24} />
           </span>
           <span>
-            Трекер обучения<small>PYTHON · ML · DATA SCIENCE · NLP</small>
+            Трекер обучения<small>PYTHON · ML + DL · DATA SCIENCE · NLP</small>
           </span>
         </a>
         <span className="author">Polina Maximenko</span>
@@ -109,24 +109,24 @@ export default function App() {
           <div className="hero-copy">
             <span className="eyebrow">
               <span />
-              МОЯ ТРАЕКТОРИЯ ОБУЧЕНИЯ
+              МОЙ ПЛАН ОБУЧЕНИЯ
             </span>
             <h1 id="page-title">
-              Маленькие шаги.
+              Что изучить
               <br />
-              <span>Большие открытия.</span>
+              <span>дальше</span>
             </h1>
             <p>
-              Соберите свой план, расставьте приоритеты
-              <br className="desktop-break" /> и следите за тем, как растут ваши
-              знания.
+              Python, анализ данных, нейросети и мультиагентные системы.
+              <br className="desktop-break" /> Добавляйте темы и отмечайте, что
+              уже разобрали.
             </p>
           </div>
           <div className="hero-art" aria-hidden="true">
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
             <span className="art-tag tag-python">Python</span>
-            <span className="art-tag tag-ml">ML</span>
+            <span className="art-tag tag-ml">ML + DL</span>
             <span className="art-tag tag-ds">Data Science</span>
             <span className="art-tag tag-nlp">NLP</span>
             <span className="art-center">
@@ -199,8 +199,8 @@ export default function App() {
         )}
       </main>
       <footer className="site-footer">
-        <span>Учиться в своем темпе — тоже план.</span>
-        <span>Данные хранятся только в этом браузере · React + Vite</span>
+        <span>Python · ML + DL · Data Science · NLP</span>
+        <span>Задачи сохраняются в этом браузере</span>
       </footer>
     </div>
   );

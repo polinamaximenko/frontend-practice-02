@@ -6,8 +6,9 @@ import {
   saveItems,
   isValidItems,
   STORAGE_KEY,
+  CONTENT_VERSION_KEY,
 } from "../src/utils/storage.js";
-import { initialItems } from "../src/data/initialItems.js";
+import { addedItems, initialItems } from "../src/data/initialItems.js";
 
 test("поиск, категория и статус применяются совместно", () => {
   const found = selectItems(initialItems, {
@@ -15,7 +16,7 @@ test("поиск, категория и статус применяются со
     category: "NLP",
     status: "pending",
   });
-  assert.equal(found.length, 2);
+  assert.equal(found.length, 3);
   assert.ok(found.every((item) => item.category === "NLP" && !item.completed));
   assert.equal(
     selectItems(initialItems, { search: "текст", category: "Python" }).length,
@@ -38,19 +39,62 @@ test("приоритет сортируется по смыслу, исходн�
 
 test("статистика отражает коллекцию, включая пустую", () => {
   const stats = getStatistics(initialItems);
-  assert.equal(stats.total, 8);
+  assert.equal(stats.total, 12);
   assert.equal(stats.completed, 3);
-  assert.equal(stats.percent, 38);
+  assert.equal(stats.percent, 25);
   assert.equal(
     stats.categories.reduce((sum, item) => sum + item.total, 0),
-    8,
+    12,
   );
   assert.equal(getStatistics([]).percent, 0);
 });
 
 test("отсутствие сохранения дает стартовые записи, [] сохраняет пустую коллекцию", () => {
-  assert.equal(loadItems(() => ({ getItem: () => null })).items.length, 8);
+  assert.equal(loadItems(() => ({ getItem: () => null })).items.length, 12);
   assert.deepEqual(loadItems(() => ({ getItem: () => "[]" })).items, []);
+});
+
+test("старое ML переименовывается без потери записей, статусов и пользовательского текста", () => {
+  const previous = [
+    {
+      id: "custom-ml",
+      title: "Моя задача",
+      category: "ML",
+      priority: "low",
+      completed: true,
+    },
+    { ...initialItems[0], title: "Мое название" },
+  ];
+  const memory = new Map([[STORAGE_KEY, JSON.stringify(previous)]]);
+  const storage = () => ({
+    getItem: (key) => memory.get(key) ?? null,
+    setItem: (key, value) => memory.set(key, value),
+  });
+  const migrated = loadItems(storage);
+  assert.equal(migrated.warning, "");
+  assert.deepEqual(migrated.items[0], { ...previous[0], category: "ML + DL" });
+  assert.equal(migrated.items[1].title, "Мое название");
+  assert.equal(migrated.items.length, previous.length + addedItems.length);
+  saveItems(migrated.items, storage);
+  assert.deepEqual(loadItems(storage).items, migrated.items);
+  assert.ok(memory.has(CONTENT_VERSION_KEY));
+
+  // После обновления удаление новых тем остается окончательным.
+  const remaining = migrated.items.filter(
+    (item) => item.id !== addedItems[0].id,
+  );
+  saveItems(remaining, storage);
+  assert.deepEqual(loadItems(storage).items, remaining);
+});
+
+test("миграция не добавляет дубликаты и не заполняет очищенную коллекцию", () => {
+  const memory = new Map([[STORAGE_KEY, JSON.stringify([addedItems[0]])]]);
+  const storage = () => ({ getItem: (key) => memory.get(key) ?? null });
+  const migrated = loadItems(storage).items;
+  assert.equal(migrated.length, addedItems.length);
+  assert.equal(new Set(migrated.map((item) => item.id)).size, migrated.length);
+  memory.set(STORAGE_KEY, "[]");
+  assert.deepEqual(loadItems(storage).items, []);
 });
 
 test("поврежденные данные, повторяющиеся id и недоступное хранилище обработаны", () => {

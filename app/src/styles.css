@@ -1,5 +1,11 @@
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-family:
+    "Manrope Variable",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
   color: #171717;
   background: #f7f5fa;
   font-synthesis: none;
@@ -8,6 +14,8 @@
   --lavender: #e6dcf8;
   --purple-line: #b6a1d6;
   --border: #e4dfea;
+  --heading: #4c326b;
+  --font-heading: "Roboto Mono Variable", "Courier New", monospace;
 }
 * {
   box-sizing: border-box;
@@ -73,11 +81,14 @@ p {
   margin: 0;
 }
 h2 {
+  font-family: var(--font-heading);
+  color: var(--heading);
   font-size: 19px;
-  line-height: 1.35;
-  letter-spacing: -0.3px;
+  line-height: 1.5;
+  letter-spacing: -0.6px;
 }
 h3 {
+  color: #382744;
   font-size: 17px;
   line-height: 1.5;
 }
@@ -110,15 +121,17 @@ button svg {
   border-bottom: 1px solid var(--border);
 }
 .brand {
+  font-family: var(--font-heading);
   display: flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
   color: inherit;
-  font-size: 19px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
 }
 .brand small {
+  font-family: "Manrope Variable", sans-serif;
   display: block;
   font-size: 9px;
   letter-spacing: 1.5px;
@@ -151,6 +164,8 @@ button svg {
   z-index: 1;
 }
 .eyebrow {
+  font-family: var(--font-heading);
+  color: var(--heading);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 1.9px;
@@ -166,13 +181,16 @@ button svg {
   border-radius: 50%;
 }
 h1 {
-  font-size: clamp(32px, 4vw, 47px);
-  line-height: 1.14;
-  letter-spacing: -1.7px;
-  font-weight: 650;
+  font-family: var(--font-heading);
+  color: #2e213e;
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  font-weight: 600;
 }
 h1 span {
   position: relative;
+  color: #704494;
 }
 h1 span::after {
   content: "";
@@ -291,7 +309,7 @@ h1 span::after {
   letter-spacing: -1px;
 }
 .summary-card small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -404,7 +422,7 @@ progress::-moz-progress-bar {
   margin-bottom: 22px;
 }
 .section-heading p {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 4px;
 }
 .icon-tile {
@@ -424,7 +442,7 @@ progress::-moz-progress-bar {
 }
 label {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
 }
 label > input,
@@ -444,7 +462,7 @@ label > select,
   margin-top: 18px;
 }
 .form-footer > p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .button-group {
   display: flex;
@@ -460,7 +478,7 @@ label > select,
   padding: 10px 17px;
   border-radius: 9px;
   border: 1px solid #cbb8e2;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 .primary {
@@ -501,7 +519,7 @@ label > select,
   background: transparent;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .filter-grid {
   display: grid;
@@ -522,7 +540,7 @@ label > select,
 }
 .filter-grid input,
 .filter-grid select {
-  font-size: 12px;
+  font-size: 13px;
 }
 .list-heading {
   display: flex;
@@ -563,7 +581,7 @@ label > select,
   align-items: center;
 }
 .category-tag {
-  font-size: 10px;
+  font-size: 11px;
   background: #f0e9fa;
   border: 1px solid #e3d8f1;
   padding: 3px 9px;
@@ -573,7 +591,7 @@ label > select,
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 11px;
 }
 .priority-tag > span {
   width: 6px;
@@ -594,7 +612,7 @@ label > select,
   flex: 1;
   overflow-wrap: anywhere;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
 }
 .is-completed {
   background: #fcfaff;
@@ -615,7 +633,7 @@ label > select,
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 .card-actions {
@@ -692,7 +710,7 @@ label > select,
   padding: 25px 0;
   margin-top: 32px;
   border-top: 1px solid var(--border);
-  font-size: 10px;
+  font-size: 11px;
 }
 @media (min-width: 1500px) {
   .app-shell {
@@ -736,7 +754,7 @@ label > select,
     min-height: 85px;
   }
   .brand {
-    font-size: 16px;
+    font-size: 15px;
     gap: 9px;
   }
   .brand small {
@@ -756,7 +774,7 @@ label > select,
     padding: 31px 0 28px;
   }
   h1 {
-    font-size: 36px;
+    font-size: 34px;
     letter-spacing: -1.2px;
   }
   .hero-art {
@@ -786,7 +804,7 @@ label > select,
     margin: 10px 0;
   }
   .summary-card small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .view-button {
     font-size: 13px;
@@ -802,10 +820,10 @@ label > select,
     gap: 10px;
   }
   h2 {
-    font-size: 17px;
+    font-size: 16px;
   }
   .section-heading p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .form-grid {
     gap: 13px 11px;
@@ -816,7 +834,7 @@ label > select,
     gap: 12px;
   }
   .form-footer > p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .button-group {
     width: 100%;
